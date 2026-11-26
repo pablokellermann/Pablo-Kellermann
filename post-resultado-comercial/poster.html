@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=Montserrat:wght@400;500;600;700;800&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#061e44;--gold:#deb86c;--gold2:#f6dfa4;--gold3:#a9823c}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;background:var(--navy);overflow:hidden}
+.p{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Montserrat,sans-serif;color:#fff;
+ background:radial-gradient(800px 600px at 85% 8%,#16427f 0%,transparent 62%),
+ radial-gradient(700px 600px at 0% 100%,#0d3268 0%,transparent 60%),
+ linear-gradient(165deg,#08224d 0%,#03122b 100%)}
+.frame{position:absolute;inset:26px;border:1.5px solid rgba(222,184,108,.32)}
+.wm{position:absolute;right:-140px;top:560px;width:760px;opacity:.05;transform:rotate(-8deg)}
+.bars{position:absolute;top:0;right:56px;height:330px;display:flex;gap:40px;opacity:.75}
+.bars i{display:block;width:12px;height:100%;border-radius:0 0 5px 5px;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(222,184,108,.5) 50%,rgba(255,255,255,.05))}
+.bars i.open{transform:rotate(-22deg);transform-origin:top center;background:linear-gradient(90deg,rgba(246,223,164,.15),var(--gold2) 50%,rgba(246,223,164,.15));box-shadow:0 0 24px rgba(246,223,164,.5)}
+.bars:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#0a2754)}
+
+/* topo */
+.tag{position:absolute;top:70px;left:76px;font:700 18px Montserrat;letter-spacing:5px;color:var(--gold);display:flex;align-items:center;gap:16px}
+.tag:before{content:"";width:46px;height:2px;background:var(--gold)}
+.h{position:absolute;top:110px;left:76px;width:760px}
+.h .a{font:800 34px/1.15 Cinzel,serif;letter-spacing:1px}
+.h .b{font:800 italic 78px/1.02 'Playfair Display',serif;margin-top:2px;
+ background:linear-gradient(180deg,#fff3cf,var(--gold) 55%,#b88a3a);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+.h .c{font:700 30px/1.15 Cinzel,serif;letter-spacing:1px;margin-top:4px}
+
+/* recorte */
+.clip{position:absolute;top:322px;left:60px;width:820px;transform:rotate(-1.4deg);filter:drop-shadow(0 16px 26px rgba(0,0,0,.55))}
+.paper{background:#f7f4ec;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px),linear-gradient(180deg,#fbf9f3,#efeadf);
+ background-size:4px 4px,100% 100%;padding:34px 44px 36px;color:#151515;font:400 25px/1.58 Tinos,'Times New Roman',serif;
+ clip-path:polygon(0 3%,3% 0,7% 2.5%,12% .5%,18% 2.8%,24% .4%,31% 2.2%,38% 0,45% 2.6%,52% .6%,59% 2.4%,66% 0,73% 2.7%,80% .5%,87% 2.4%,93% .2%,100% 2.2%,
+ 99.6% 30%,100% 60%,99.5% 97%,94% 99.6%,88% 97.4%,81% 100%,74% 97.6%,67% 99.7%,60% 97.2%,53% 99.8%,46% 97.4%,39% 100%,32% 97.6%,25% 99.6%,18% 97.2%,11% 99.8%,5% 97.4%,0 99.5%,.4% 60%,0 30%)}
+.paper p{text-indent:56px}
+.hl{background:linear-gradient(180deg,transparent 12%,#ffd84d 12%,#ffd84d 88%,transparent 88%);padding:0 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ul{text-decoration:underline 3px #c8102e;text-underline-offset:5px}
+.red{display:inline-block;width:230px;height:25px;background:#111;vertical-align:-4px;border-radius:2px;position:relative}
+.red:after{content:"NOME PRESERVADO";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 11px Montserrat;letter-spacing:3px;color:#777}
+.seal{position:absolute;top:300px;right:52px;width:168px;height:168px;border-radius:50%;transform:rotate(12deg);
+ background:radial-gradient(circle at 35% 30%,#fff1c4,var(--gold) 45%,#8f6a2a 100%);box-shadow:0 12px 30px rgba(0,0,0,.5),inset 0 0 0 7px rgba(255,255,255,.25),inset 0 0 0 10px rgba(80,55,15,.35);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;color:#2a1c05;text-align:center}
+.seal svg{width:48px;height:48px;margin-bottom:2px}
+.seal div{font:800 19px/1.08 Cinzel,serif;letter-spacing:1px}
+
+/* manchete compacta */
+.news{position:absolute;top:606px;left:76px;width:928px;display:flex;align-items:stretch;border-radius:12px;overflow:hidden;background:#fff;
+ box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 2px rgba(222,184,108,.55);transform:rotate(.5deg)}
+.news .bar{background:#c4170c;color:#fff;padding:14px 22px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;min-width:170px}
+.news .g1{font:800 40px/1 Montserrat;letter-spacing:-2px}
+.news .ed{font:600 17px Montserrat}
+.news .dt{font:600 15px Montserrat;opacity:.9}
+.news .body{padding:16px 24px;color:#111;font:800 31px/1.15 Montserrat;letter-spacing:-.4px;display:flex;flex-direction:column;justify-content:center}
+.news .body small{font:500 14px Montserrat;color:#666;letter-spacing:0;margin-top:6px}
+
+/* bloco comercial */
+.div{position:absolute;top:762px;left:76px;right:76px;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+.hook{position:absolute;top:790px;left:76px;right:76px}
+.hook .a{font:800 54px/1.05 'Playfair Display',serif}
+.hook .a em{font-style:italic;background:linear-gradient(180deg,#fff3cf,var(--gold) 55%,#b88a3a);-webkit-background-clip:text;color:transparent}
+.hook .b{margin-top:10px;font:500 22px/1.4 Montserrat;color:rgba(255,255,255,.85)}
+.hook .b strong{color:var(--gold2)}
+.chips{position:absolute;top:934px;left:76px;right:76px;display:flex;justify-content:space-between}
+.chips span{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:40px;border:1px solid rgba(222,184,108,.45);background:rgba(255,255,255,.06);font:600 16px Montserrat;white-space:nowrap}
+.chips span:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+
+.cta{position:absolute;top:1040px;left:76px;right:76px;border-radius:16px;padding:20px 28px;display:flex;align-items:center;gap:24px;
+ background:linear-gradient(180deg,var(--gold2),var(--gold) 50%,var(--gold3));color:#1b1204;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.cta .ic{flex:0 0 68px;height:68px;border-radius:50%;background:#0a2550;display:flex;align-items:center;justify-content:center}
+.cta .t{font:600 20px Montserrat}
+.cta .n{font:800 40px/1.1 Montserrat;margin-top:2px}
+.cta .h2{margin-left:auto;text-align:right;font:700 18px/1.4 Montserrat;border-left:2px solid rgba(27,18,4,.3);padding-left:22px}
+
+.foot{position:absolute;bottom:62px;left:76px;right:76px;display:flex;align-items:center;justify-content:space-between}
+.foot img{height:96px}
+.foot .r{text-align:right;font:600 18px/1.6 Montserrat;color:rgba(255,255,255,.82)}
+.foot .r b{color:var(--gold);letter-spacing:1px}
+.disc{position:absolute;bottom:36px;left:0;right:0;text-align:center;font:500 13px Montserrat;letter-spacing:.6px;color:rgba(255,255,255,.55)}
+</style></head><body>
+<div class="p">
+ <img class="wm" src="assets/monograma-claro.png" alt="">
+ <div class="bars"><i></i><i></i><i class="open"></i><i></i></div>
+ <div class="frame"></div>
+
+ <div class="tag">ATUAÇÃO RECENTE DO ESCRITÓRIO</div>
+ <div class="h">
+  <div class="a">MINISTÉRIO PÚBLICO SE MANIFESTA</div>
+  <div class="b">pelo Relaxamento</div>
+  <div class="c">DA PRISÃO PREVENTIVA</div>
+ </div>
+
+ <div class="clip"><div class="paper"><p>Em face do exposto, o <span class="hl"><b>MINISTÉRIO PÚBLICO</b></span> manifesta-se pelo <span class="hl ul"><b>deferimento do pedido de relaxamento da prisão preventiva</b></span> movida por <span class="red"></span>, c/c a aplicação da medida cautelar de monitoração eletrônica, na esteira do que foi lançado neste parecer.</p></div></div>
+ <div class="seal">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#2a1c05" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>
+  <div>PARECER<br>FAVORÁVEL</div>
+ </div>
+
+ <div class="news">
+  <div class="bar"><span class="g1">g1</span><span class="ed">Ceará</span><span class="dt">20/08/2025</span></div>
+  <div class="body">Polícia cumpre mandados contra organização criminosa cearense<small>Fonte: g1 Ceará — reprodução da manchete</small></div>
+ </div>
+
+ <div class="div"></div>
+ <div class="hook">
+  <div class="a">Alguém da sua família foi <em>preso?</em></div>
+  <div class="b">Nas primeiras horas, a <strong>atuação técnica da defesa</strong> é decisiva.</div>
+ </div>
+ <div class="chips"><span>Audiência de custódia</span><span>Relaxamento de prisão</span><span>Revogação da preventiva</span><span>Habeas corpus</span></div>
+
+ <div class="cta">
+  <div class="ic"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#f6dfa4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 8.5c0 3.5 2.5 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1.2-.5-2.3-1.6-2.8-2.8l.9-1-1-2z"/></svg></div>
+  <div><div class="t">Fale com o escritório pelo WhatsApp</div><div class="n">(00) 0 0000-0000</div></div>
+  <div class="h2">Atendimento<br>criminal</div>
+ </div>
+
+ <div class="foot">
+  <img src="assets/logo-claro.png" alt="Pablo Kellermann Advocacia Especializada">
+  <div class="r"><b>OAB/CE nº 00.000</b><br>@instagram</div>
+ </div>
+ <div class="disc">Identidade do assistido preservada. Cada caso é analisado individualmente; resultados anteriores não garantem resultados futuros.</div>
+</div>
+</body></html>
