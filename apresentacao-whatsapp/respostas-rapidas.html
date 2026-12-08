@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Respostas rápidas</title>
+<meta name="claude:search" content="Lista de respostas rápidas para cadastrar no WhatsApp Business de um advogado criminalista. Cada cartão traz o atalho e a mensagem, com botões para copiar e marcar como cadastrada. Visual azul-marinho e dourado, feito para usar no celular.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sóbrio, institucional, prático — ferramenta de bolso do advogado
+   IDEA: um fichário de cartões de atendimento, um por resposta
+   PICTURE: os próprios cartões, com a mensagem como balão do WhatsApp
+   COLOUR and TYPE: azul-marinho e dourado da marca; Cormorant nos títulos, Inter no texto
+   LAYOUT: coluna única, progresso fixo no topo, cartões empilhados */
+:root{color-scheme:light dark;--bg:light-dark(#f6f2ea,#0b1626);--card:light-dark(#ffffff,#13233b);--ink:light-dark(#1b2433,#eef1f6);--muted:light-dark(#5d6675,#9aa6b8);--navy:#0b1f3a;--gold:light-dark(#9c7a42,#d9bd8a);--rule:light-dark(#e3dccd,#24395a);--bubble:light-dark(#e7f5dd,#1d3b2c);--ok:light-dark(#2e7d4f,#7fd4a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--navy);color:#fff;padding:32px max(5vw,16px) 26px}
+header h1{font:600 clamp(32px,7vw,46px)/1.05 "Cormorant Garamond",serif;margin:0;text-wrap:balance}
+header p{margin:10px 0 0;color:rgba(255,255,255,.78);max-width:62ch}
+.bar{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:10px max(5vw,16px) 14px;border-top:1px solid rgba(255,255,255,.12)}
+.bar .t{display:flex;justify-content:space-between;font-size:14px;color:rgba(255,255,255,.8)}
+.bar .m{height:6px;background:rgba(255,255,255,.15);border-radius:3px;margin-top:8px;overflow:hidden}
+.bar .m i{display:block;height:100%;width:0;background:#d9bd8a;transition:width .3s}
+main{max-width:760px;margin:0 auto;padding:24px max(4vw,14px) 40px}
+details.como{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 18px;margin-bottom:26px}
+details.como summary{cursor:pointer;font-weight:600}
+details.como ol{margin:12px 0 4px;padding-left:22px}
+details.como li{margin:6px 0}
+h2{font:600 28px/1.1 "Cormorant Garamond",serif;color:var(--gold);margin:34px 0 12px}
+.c{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px 16px 14px;margin:0 0 14px;transition:opacity .2s}
+.c.done{opacity:.55}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top b{font:600 22px/1.15 "Cormorant Garamond",serif;flex:1 1 auto}
+.sc{font:600 15px/1 "Inter";color:var(--gold);background:transparent;border:1px solid var(--gold);border-radius:999px;padding:10px 14px;min-height:44px;cursor:pointer}
+.msg{white-space:pre-wrap;background:var(--bubble);border-radius:4px 14px 14px 14px;padding:12px 14px;margin:12px 0;font-size:15.5px;user-select:text;-webkit-user-select:text}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cp{flex:1 1 180px;min-height:44px;border:0;border-radius:10px;background:var(--navy);color:#fff;font:600 16px "Inter";cursor:pointer}
+:root[data-theme=dark] .cp{background:#d9bd8a;color:#0b1f3a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cp{background:#d9bd8a;color:#0b1f3a}}
+.ck{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;font-size:15px;color:var(--muted);cursor:pointer}
+.ck input{width:22px;height:22px;accent-color:var(--ok)}
+.note{font-size:14px;color:var(--muted);margin:6px 0 0}
+button:focus-visible,summary:focus-visible,.ck input:focus-visible{outline:3px solid #d9bd8a;outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:#0b1f3a;color:#fff;padding:12px 18px;border-radius:10px;font-size:15px;transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{border-top:1px solid var(--rule);margin-top:30px;padding-top:18px;font-size:14px;color:var(--muted)}
+footer ul{padding-left:20px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Respostas rápidas do WhatsApp Business</h1>
+  <p>Toque em <strong>Copiar mensagem</strong>, cole no WhatsApp Business e marque como cadastrada. O progresso fica salvo neste aparelho.</p>
+</header>
+<div class="bar"><div class="t"><span>Cadastradas</span><span id="cnt">0 de 0</span></div><div class="m"><i id="meter"></i></div></div>
+<main>
+  <details class="como">
+    <summary>Como cadastrar cada resposta</summary>
+    <ol>
+      <li>No WhatsApp Business, abra <strong>Ferramentas comerciais › Respostas rápidas</strong> (Android: menu ⋮; iPhone: Configurações). O nome do menu pode variar conforme a versão.</li>
+      <li>Toque em <strong>+</strong>.</li>
+      <li>Aqui, toque em <strong>Copiar mensagem</strong> e cole no campo <strong>Mensagem</strong>.</li>
+      <li>Toque no atalho (ex.: <strong>/preso</strong>) para copiá-lo e cole no campo <strong>Atalho</strong>, sem a barra se o app não aceitar.</li>
+      <li>Salve, volte aqui e marque <strong>Cadastrada</strong>.</li>
+    </ol>
+  </details>
+  <div id="list"></div>
+  <footer>
+    <strong>Cuidados</strong>
+    <ul>
+      <li>Não prometa resultado nem informe valores fixos: a proposta é sempre individual e por escrito.</li>
+      <li>Use as respostas para quem procurou você, não para disparo em massa.</li>
+      <li>Em /atualizacao, troque os trechos entre colchetes antes de cada envio.</li>
+    </ul>
+    <p>AVISO: Esta minuta foi gerada com auxílio de IA. Revisão humana, conferência de dados, verificação de jurisprudência e validação de estratégia são obrigatórias antes do protocolo.</p>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const R=[
+{g:"Primeiro contato",k:"boasvindas",t:"Boas-vindas",m:"Olá! Aqui é Pablo Kellermann, advogado criminalista. Recebi sua mensagem.\n\nPara eu entender rapidamente a situação, me conte em poucas linhas o que aconteceu. Se for uma prisão, escreva *URGENTE* que eu priorizo o atendimento."},
+{g:"Primeiro contato",k:"triagem",t:"Perguntas de triagem",m:"Para eu analisar o caso, me responda, por favor:\n\n1. A pessoa está presa ou solta?\n2. Nome completo e CPF dela.\n3. Existe número de processo, inquérito ou boletim de ocorrência?\n4. Qual é a acusação ou o motivo da investigação?\n5. Em que cidade o caso está?\n6. Já existe outro advogado ou defensor atuando?"},
+{g:"Urgência e prisão",k:"preso",t:"Alguém foi preso",m:"Entendi. Em caso de prisão, cada hora conta. Me envie agora, por favor:\n\n• Nome completo e CPF da pessoa presa\n• Número do processo, se tiver\n• Unidade prisional ou delegacia em que ela está\n• Motivo da prisão\n\nCom essas informações eu já começo a verificar a situação."},
+{g:"Urgência e prisão",k:"plantao",t:"Plantão 24 horas",m:"Faço plantão com atendimento 24 horas para casos urgentes, como prisão em flagrante, audiência de custódia, cumprimento de mandado e intimação para depor. Pode me chamar a qualquer momento por aqui."},
+{g:"Urgência e prisão",k:"depoimento",t:"Intimação para depor",m:"Recebeu intimação para depor? Antes de comparecer, fale comigo. É importante saber em que condição você está sendo ouvido e preparar o depoimento com orientação técnica. Me envie uma foto da intimação, por favor."},
+{g:"Documentos e informações",k:"documentos",t:"Informações necessárias",m:"Para dar andamento, preciso das seguintes informações:\n\n• Nome completo\n• CPF\n• Número do processo\n• Unidade prisional em que está preso (se for o caso)\n• Motivo da prisão\n\nSe tiver intimações, decisões ou outros papéis do caso, pode mandar foto por aqui também."},
+{g:"Atendimento",k:"consulta",t:"Consulta inicial",m:"A consulta inicial é rápida e objetiva: analiso a situação, explico os caminhos possíveis e os próximos passos. O atendimento pode ser presencial ou online. Qual formato fica melhor para você?"},
+{g:"Atendimento",k:"agendar",t:"Agendamento",m:"Vamos agendar. Me diga, por favor:\n\n1. Prefere atendimento presencial ou online?\n2. Quais dias e horários ficam melhores para você?"},
+{g:"Atendimento",k:"endereco",t:"Endereço do escritório",m:"Meu escritório fica na Av. Prof. Gomes de Matos, 90, Jardim América, Fortaleza/CE. Também atendo online. Quer agendar um horário?"},
+{g:"Honorários e contratação",k:"honorarios",t:"Honorários",m:"Os honorários são definidos em proposta individual e por escrito, de acordo com a complexidade do caso e as fases em que vou atuar. Para eu preparar a proposta, preciso primeiro entender a situação.\n\nFormas de pagamento: cartão, Pix, boleto ou em espécie."},
+{g:"Honorários e contratação",k:"contratar",t:"Como contratar",m:"Ótimo. Os próximos passos são:\n\n1. Envio a proposta com o escopo e os honorários, por escrito.\n2. Com a sua concordância, assinamos o contrato e a procuração.\n3. A partir daí, começo a atuar no caso."},
+{g:"Honorários e contratação",k:"resultado",t:"Pedido de garantia de resultado",m:"Entendo a preocupação. Com franqueza: nenhum advogado pode garantir resultado em processo criminal. O que posso garantir é uma defesa técnica, dedicada e transparente, com os riscos e as chances explicados com clareza em cada etapa."},
+{g:"Honorários e contratação",k:"sigilo",t:"Sigilo",m:"Pode ficar tranquilo: tudo o que você me relatar fica protegido pelo sigilo profissional."},
+{g:"Clientes em andamento",k:"andamento",t:"Pedido de andamento",m:"Recebi sua mensagem. Vou verificar o andamento do processo e retorno em seguida com a atualização."},
+{g:"Clientes em andamento",k:"atualizacao",t:"Modelo de atualização",m:"Atualização do seu caso: [descrever a movimentação]. Próximo passo: [descrever]. Qualquer dúvida, estou à disposição.",n:"Troque os trechos entre colchetes a cada envio."},
+{g:"Apresentação e encerramento",k:"apresentacao",t:"Envio da apresentação",m:"Segue minha apresentação, com áreas de atuação, forma de trabalho e contatos. Qualquer dúvida, estou à disposição.",n:"Envie junto o PDF da versão cliente."},
+{g:"Apresentação e encerramento",k:"obrigado",t:"Encerramento",m:"Obrigado pelo contato. Estou à disposição por aqui, inclusive em caso de urgência, com plantão 24 horas."}
+];
+const KEY="rr-whatsapp-feitas";
+let done={};
+try{done=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){done={}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const list=document.getElementById("list");
+let html="",last="";
+R.forEach((r,i)=>{
+  if(r.g!==last){html+=`<h2>${esc(r.g)}</h2>`;last=r.g}
+  html+=`<article class="c${done[r.k]?" done":""}" id="c-${r.k}">
+    <div class="top"><b>${esc(r.t)}</b><button class="sc" data-i="${i}" data-w="k" aria-label="Copiar atalho /${r.k}">/${esc(r.k)}</button></div>
+    <div class="msg" id="m-${r.k}">${esc(r.m)}</div>
+    ${r.n?`<p class="note">${esc(r.n)}</p>`:""}
+    <div class="acts"><button class="cp" data-i="${i}" data-w="m">Copiar mensagem</button>
+    <label class="ck"><input type="checkbox" data-k="${r.k}"${done[r.k]?" checked":""}> Cadastrada</label></div>
+  </article>`;
+});
+list.innerHTML=html;
+const toast=document.getElementById("toast");let tt;
+function say(t){toast.textContent=t;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),1800)}
+function selectEl(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+function count(){const n=R.filter(r=>done[r.k]).length;document.getElementById("cnt").textContent=`${n} de ${R.length}`;document.getElementById("meter").style.width=(n/R.length*100)+"%"}
+list.addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const r=R[+b.dataset.i];const txt=b.dataset.w==="k"?r.k:r.m;
+  try{await navigator.clipboard.writeText(txt);say(b.dataset.w==="k"?`Atalho "${r.k}" copiado`:"Mensagem copiada")}
+  catch(err){if(b.dataset.w==="m"){selectEl(document.getElementById("m-"+r.k));say("Texto selecionado: use Copiar do aparelho")}else{say(`Atalho: ${r.k}`)}}
+});
+list.addEventListener("change",e=>{
+  const c=e.target.closest("input[data-k]");if(!c)return;
+  if(c.checked)done[c.dataset.k]=1;else delete done[c.dataset.k];
+  document.getElementById("c-"+c.dataset.k).classList.toggle("done",c.checked);
+  try{localStorage.setItem(KEY,JSON.stringify(done))}catch(err){}
+  count();
+});
+count();
+}
+</script>
+</body>
+</html>
