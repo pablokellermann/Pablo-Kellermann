@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Pablo Kellermann · Advogado Criminalista · Atendimento</title>
+<style>
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-garamond-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-garamond-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-garamond-latin-500-italic.woff2);font-weight:500;font-style:italic}
+@font-face{font-family:"InterL";src:url(fonts/Inter-Regular.otf);font-weight:400}
+@font-face{font-family:"InterL";src:url(fonts/Inter-Medium.otf);font-weight:500}
+@font-face{font-family:"InterL";src:url(fonts/Inter-SemiBold.otf);font-weight:600}
+
+:root{--navy:#0b1f3a;--navy2:#071629;--ivory:#f6f2ea;--ink:#1b2433;--gold:#b8955a;--gold-l:#d9bd8a;--muted:#6b7280;--rule:#d8cfbf}
+@page{size:1080px 1350px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#555}
+body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;font-family:"InterL",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.page{width:1080px;height:1350px;position:relative;overflow:hidden;page-break-after:always;break-after:page}
+.page:last-child{page-break-after:auto;break-after:auto}
+.dark{background:var(--navy);color:#fff}
+.light{background:var(--ivory)}
+.eyebrow{font-size:17px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.wm{position:absolute;z-index:0;pointer-events:none;background:center/contain no-repeat}
+.light .wm{background-image:url(img/pk-azul.png);opacity:.05}
+.dark .wm{background-image:url(img/pk-branca.png);opacity:.05}
+.page>*:not(.wm){z-index:1}
+.logo{display:block;background:center/contain no-repeat}
+.logo.branca{background-image:url(img/logo-branca.png)}
+.logo.azul{background-image:url(img/logo-azul.png)}
+
+/* 1 · capa */
+.capa .foto{position:absolute;inset:0;background:url(img/pablo-beca.jpg) center top/auto 1050px no-repeat;background-color:var(--navy)}
+.capa .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,22,41,.6) 0%,rgba(7,22,41,0) 18%,rgba(7,22,41,0) 45%,rgba(11,31,58,.92) 68%,var(--navy) 80%)}
+.capa .logo{position:absolute;top:56px;left:50%;transform:translateX(-50%);width:230px;height:129px}
+.capa .bloco{position:absolute;left:88px;right:88px;bottom:120px;text-align:center}
+.capa .pre{font-size:19px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold-l);font-weight:500}
+.capa h1{font-family:"Cormorant",serif;font-weight:500;font-size:132px;line-height:.95;margin-top:22px}
+.capa .div{width:90px;height:2px;background:var(--gold);margin:40px auto 34px}
+.capa .lema{font-family:"Cormorant",serif;font-style:italic;font-size:40px;line-height:1.25;color:rgba(255,255,255,.88)}
+
+/* 2 · quem sou */
+.sobre .foto{position:absolute;inset:0 0 auto 0;height:500px;background:url(img/pablo-plenario.jpg) 30% 25%/cover no-repeat}
+.sobre .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,22,41,.45),rgba(7,22,41,0) 35%)}
+.sobre .foto .eyebrow{position:absolute;top:64px;left:88px;color:#fff;z-index:2}
+.sobre .txt{position:absolute;left:88px;right:88px;top:570px}
+.sobre h2{font-family:"Cormorant",serif;font-weight:500;font-size:68px;line-height:1.05;color:var(--navy)}
+.sobre h2 em{color:var(--gold)}
+.sobre p{margin-top:30px;font-size:24px;line-height:1.6;color:#3a4352;max-width:880px}
+.sobre .nums{position:absolute;left:88px;right:88px;bottom:110px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule)}
+.sobre .nums div{padding-top:30px}
+.sobre .nums div+div{padding-left:44px;border-left:1px solid var(--rule)}
+.sobre .nums b{display:block;font-family:"Cormorant",serif;font-weight:500;font-size:120px;line-height:.85;color:var(--navy)}
+.sobre .nums b sup{font-size:64px;color:var(--gold);vertical-align:top;margin-left:4px}
+.sobre .nums small{display:block;margin-top:16px;font-size:16px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:500}
+
+/* 3 · vitória destaque */
+.hero{background:radial-gradient(ellipse at 50% 35%,#163563 0%,var(--navy) 55%,var(--navy2) 100%)}
+.hero .eyebrow{position:absolute;top:96px;left:0;right:0;text-align:center;color:var(--gold-l)}
+.hero .big{position:absolute;left:0;right:0;top:230px;text-align:center;font-family:"Cormorant",serif;font-weight:600;font-size:176px;letter-spacing:.04em;line-height:1}
+.hero .sub{position:absolute;left:0;right:0;top:450px;text-align:center;font-family:"Cormorant",serif;font-style:italic;font-size:42px;color:rgba(255,255,255,.85)}
+.papel{position:absolute;left:110px;right:110px;top:610px;background:#fbfaf6;padding:26px 26px 18px;transform:rotate(-1.6deg);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.papel img{display:block;width:100%}
+.papel small{display:block;margin-top:12px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#7b7464}
+.hero .ficha{position:absolute;left:88px;right:88px;top:1010px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.18)}
+.hero .ficha div{padding-top:26px}
+.hero .ficha div+div{padding-left:30px;border-left:1px solid rgba(255,255,255,.18)}
+.hero .ficha small{display:block;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-l);font-weight:600}
+.hero .ficha b{display:block;margin-top:10px;font-family:"Cormorant",serif;font-weight:600;font-size:34px;line-height:1.12}
+.hero .nota{position:absolute;left:88px;right:88px;bottom:90px;text-align:center;font-size:15px;color:rgba(255,255,255,.5)}
+
+/* 4 · mais vitórias */
+.wins .cab{position:absolute;left:88px;right:88px;top:96px}
+.wins h2{font-family:"Cormorant",serif;font-weight:500;font-size:76px;line-height:1.02;color:var(--navy);margin-top:22px}
+.wins .lista{position:absolute;left:88px;right:88px;top:290px}
+.win{padding:52px 0 54px;border-top:1px solid var(--rule)}
+.win:last-child{border-bottom:1px solid var(--rule)}
+.win .w{font-family:"Cormorant",serif;font-weight:600;font-size:96px;line-height:.9;color:var(--navy);letter-spacing:.01em}
+.win .w span{color:var(--gold)}
+.win .d{margin-top:18px;display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+.win .d b{font-size:24px;font-weight:600;color:var(--ink)}
+.win .d i{font-style:normal;font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.wins .nota{position:absolute;left:88px;right:88px;bottom:90px;font-size:15px;color:var(--muted)}
+
+/* 5 · áreas */
+.areas .foto{position:absolute;inset:0 0 auto 0;height:470px;background:url(img/tjce.jpg) center 30%/cover no-repeat}
+.areas .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,31,58,.55) 0%,rgba(11,31,58,.1) 35%,var(--navy) 100%)}
+.areas .foto .eyebrow{position:absolute;top:64px;left:88px;color:#fff;z-index:2}
+.areas h2{position:absolute;left:88px;right:88px;top:330px;font-family:"Cormorant",serif;font-weight:500;font-size:72px;line-height:1}
+.areas .grade{column-gap:40px;position:absolute;left:88px;right:88px;top:560px;display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+.areas .grade div{display:flex;gap:22px;align-items:baseline;padding:30px 0;border-top:1px solid rgba(255,255,255,.16)}
+.areas .grade span{font-family:"Cormorant",serif;font-size:28px;color:var(--gold-l);font-weight:600;width:36px}
+.areas .grade b{font-family:"Cormorant",serif;font-weight:600;font-size:33px;white-space:nowrap;line-height:1.1}
+
+/* 6 · contato */
+.contato .centro{position:absolute;left:88px;right:88px;top:150px;text-align:center}
+.contato h2{font-family:"Cormorant",serif;font-weight:500;font-size:84px;margin-top:60px;line-height:1;color:var(--navy)}
+.contato .canais{margin:64px auto 0;width:720px;text-align:left}
+.canal{display:flex;justify-content:space-between;align-items:baseline;padding:32px 0;border-top:1px solid var(--rule)}
+.canal:last-child{border-bottom:1px solid var(--rule)}
+.canal span{font-size:15px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.canal b{font-family:"Cormorant",serif;font-weight:600;font-size:48px;color:var(--navy)}
+.contato .parc{margin:70px auto 0;max-width:760px;font-family:"Cormorant",serif;font-style:italic;font-size:34px;line-height:1.35;color:#3a4352}
+</style>
+<style>
+/* pendências: destaque proposital para não sair impresso sem revisão */
+.pend{display:inline-block;background:#fff3c4;color:#7a4f00;border:2px dashed #d99a00;padding:6px 14px;border-radius:6px;font-family:"InterL",sans-serif;font-size:19px;font-weight:600;font-style:normal;letter-spacing:0;text-transform:none;line-height:1.35}
+.cab{position:absolute;left:88px;right:88px;top:96px}
+.cab h2{font-family:"Cormorant",serif;font-weight:500;font-size:76px;line-height:1.02;margin-top:22px}
+.light .cab h2{color:var(--navy)}
+/* 6 · como funciona */
+.passos{position:absolute;left:88px;right:88px;top:390px}
+.passo{display:grid;grid-template-columns:130px 1fr;padding:36px 0;border-top:1px solid var(--rule)}
+.passo:last-child{border-bottom:1px solid var(--rule)}
+.passo>span{font-family:"Cormorant",serif;font-weight:600;font-size:76px;line-height:.85;color:var(--gold)}
+.passo b{display:block;font-family:"Cormorant",serif;font-weight:600;font-size:42px;line-height:1.05;color:var(--navy)}
+.passo p{margin-top:10px;font-size:21px;line-height:1.5;color:#3a4352}
+.passo .pend{margin-top:12px}
+/* 7 · urgente */
+.urg{background:radial-gradient(ellipse at 50% 30%,#163563 0%,var(--navy) 55%,var(--navy2) 100%)}
+.urg .eyebrow{position:absolute;top:96px;left:0;right:0;text-align:center;color:var(--gold-l)}
+.urg h2{position:absolute;left:0;right:0;top:180px;text-align:center;font-family:"Cormorant",serif;font-weight:600;font-size:124px;line-height:1}
+.urg .sub{position:absolute;left:0;right:0;top:340px;text-align:center;font-family:"Cormorant",serif;font-style:italic;font-size:42px;color:rgba(255,255,255,.85)}
+.urg .sit{position:absolute;left:88px;right:88px;top:470px;display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+.urg .sit div{padding:30px 0;border-top:1px solid rgba(255,255,255,.18);font-family:"Cormorant",serif;font-weight:600;font-size:38px}
+.urg .sit div::before{content:"—";color:var(--gold-l);margin-right:16px}
+.urg .plantao{position:absolute;left:88px;right:88px;top:800px;text-align:center}
+.urg .plantao small{display:block;font-size:15px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-l);font-weight:600;margin-bottom:18px}
+.urg .zap{position:absolute;left:88px;right:88px;top:960px;text-align:center}
+.urg .zap small{display:block;font-size:15px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.6);font-weight:500}
+.urg .zap b{display:block;margin-top:14px;font-family:"Cormorant",serif;font-weight:600;font-size:96px;line-height:1}
+/* 8 · contrato e compromissos */
+.contr .bloco1{position:absolute;left:88px;right:88px;top:360px}
+.contr h3{font-size:16px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:14px}
+.contr .itens{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+.contr .itens div{padding:20px 0;border-top:1px solid var(--rule);font-family:"Cormorant",serif;font-weight:600;font-size:32px;color:var(--navy)}
+.contr .itens div::before{content:"✓";color:var(--gold);margin-right:14px;font-family:"InterL";font-size:24px}
+.contr .bloco2{position:absolute;left:88px;right:88px;top:660px}
+.comp{display:grid;grid-template-columns:300px 1fr;column-gap:32px;padding:26px 0;border-top:1px solid var(--rule)}
+.comp:last-child{border-bottom:1px solid var(--rule)}
+.comp b{font-family:"Cormorant",serif;font-weight:600;font-size:36px;line-height:1.05;color:var(--navy)}
+.comp p{font-size:20px;line-height:1.5;color:#3a4352}
+.comp .pend{margin-top:10px;font-size:17px}
+/* 9 · próximos passos */
+.prox .logo{position:absolute;top:70px;left:50%;transform:translateX(-50%);width:230px;height:129px}
+.prox h2{position:absolute;left:88px;right:88px;top:250px;text-align:center;font-family:"Cormorant",serif;font-weight:500;font-size:80px;line-height:1}
+.prox .lista{position:absolute;left:88px;right:88px;top:400px}
+.prox .lista>div{display:grid;grid-template-columns:70px 1fr;padding:32px 0;border-top:1px solid rgba(255,255,255,.16)}
+.prox .lista>div>span{font-family:"Cormorant",serif;font-weight:600;font-size:40px;color:var(--gold-l)}
+.prox .lista b{font-family:"Cormorant",serif;font-weight:600;font-size:40px;line-height:1.1}
+.prox .lista p{margin-top:8px;font-size:20px;line-height:1.45;color:rgba(255,255,255,.72)}
+.prox .lista .pend{display:table;margin-top:10px;font-size:16px}
+.prox .canais{position:absolute;left:88px;right:88px;bottom:80px;display:grid;grid-template-columns:1fr 1fr;column-gap:48px;row-gap:22px;border-top:1px solid rgba(255,255,255,.25);padding-top:30px}
+.prox .canais small{display:block;font-size:14px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-l);font-weight:600}
+.prox .canais b{display:block;margin-top:8px;font-family:"Cormorant",serif;font-weight:600;font-size:38px}
+.prox .canais .pend{margin-top:8px;font-size:16px}
+</style>
+</head>
+<body>
+
+<!-- 1 · CAPA -->
+<section class="page dark capa">
+  <div class="foto"></div>
+  <span class="logo branca"></span>
+  <div class="bloco">
+    <div class="pre">Advogado Criminalista</div>
+    <h1>Pablo Kellermann</h1>
+    <div class="div"></div>
+    <p class="lema">Defesa criminal estratégica,<br>da investigação aos Tribunais.</p>
+  </div>
+</section>
+
+<!-- 2 · QUEM SOU -->
+<section class="page light sobre">
+  <div class="foto"><span class="eyebrow">Quem sou</span></div>
+  <div class="txt">
+    <h2>Conhecer a acusação por dentro <em>fortalece a defesa.</em></h2>
+    <p>Advogado criminalista e sócio do KBMSM Advogados Associados. Fui estagiário concursado do Ministério Público do Ceará, na 4ª Promotoria Criminal de Fortaleza, e sou pós-graduando em Direito e Processo Penal pela UNIFOR.</p>
+  </div>
+  <div class="nums">
+    <div><b>570<sup>+</sup></b><small>Processos desde 2022</small></div>
+    <div><b>11</b><small>Estados com atuação</small></div>
+  </div>
+</section>
+
+<!-- 3 · VITÓRIA NO JÚRI -->
+<section class="page dark hero">
+  <div class="wm" style="left:50%;top:58%;width:980px;height:683px;transform:translate(-50%,-50%)"></div>
+  <span class="eyebrow">Vitória no Tribunal do Júri</span>
+  <div class="big">ABSOLVIDO</div>
+  <p class="sub">Os jurados decidiram pela absolvição.</p>
+  <div class="papel"><img src="img/quesitos.jpg" alt="Folha de quesitos com a resposta ABSOLVIDO"><small>Folha de quesitos · trecho do 3º quesito</small></div>
+  <div class="ficha">
+    <div><small>Acusação</small><b>Homicídio qualificado tentado</b></div>
+    <div><small>Fundamento</small><b>Art. 121, § 2º, IV, c/c art. 14, II, CP</b></div>
+    <div><small>Local</small><b>Comarca de Ocara/CE</b></div>
+  </div>
+  <p class="nota">Identidade do assistido preservada. Resultados anteriores não garantem resultados futuros.</p>
+</section>
+
+<!-- 4 · VITÓRIAS -->
+<section class="page light wins">
+  <div class="wm" style="right:-160px;bottom:-60px;width:820px;height:571px"></div>
+  <div class="cab" style="top:96px"><span class="eyebrow">Resultados recentes</span><h2>Vitórias da defesa</h2></div>
+  <div class="lista">
+    <div class="win"><div class="w">Absolvição<span>.</span></div><div class="d"><b>Acusação de organização criminosa armada afastada por falta de provas</b><i>Sentença · 30/11/2026</i></div></div>
+    <div class="win"><div class="w">Liberdade<span>.</span></div><div class="d"><b>Prisão preventiva revogada: o processo segue com o cliente em liberdade, sob medidas cautelares</b><i>TJCE · 16/10/2026</i></div></div>
+    <div class="win"><div class="w">Parecer favorável<span>.</span></div><div class="d"><b>O Ministério Público opinou pelo relaxamento da prisão, com monitoração eletrônica</b><i>Ministério Público</i></div></div>
+  </div>
+  <p class="nota">Identidade dos assistidos preservada. Resultados anteriores não garantem resultados futuros.</p>
+</section>
+
+<!-- 5 · ÁREAS -->
+<section class="page dark areas">
+  <div class="foto"><span class="eyebrow">Áreas de atuação</span></div>
+  <h2>Direito Penal e<br>Processual Penal</h2>
+  <div class="grade">
+    <div><span>01</span><b>Tribunal do Júri</b></div>
+    <div><span>02</span><b>Prisões e Habeas Corpus</b></div>
+    <div><span>03</span><b>Lei de Drogas</b></div>
+    <div><span>04</span><b>Crime organizado e lavagem</b></div>
+    <div><span>05</span><b>Estatuto do Desarmamento</b></div>
+    <div><span>06</span><b>Violência doméstica</b></div>
+    <div><span>07</span><b>Juizados Especiais Criminais</b></div>
+    <div><span>08</span><b>Execução penal</b></div>
+    <div><span>09</span><b>Recursos e Tribunais</b></div>
+  </div>
+</section>
+
+<!-- 6 · COMO FUNCIONA -->
+<section class="page light">
+  <div class="wm" style="right:-200px;top:40px;width:760px;height:530px"></div>
+  <div class="cab"><span class="eyebrow">Como funciona</span><h2>Do primeiro contato<br>à defesa em juízo</h2></div>
+  <div class="passos">
+    <div class="passo"><span>01</span><div><b>Primeiro contato</b><p>Você relata a situação e envia o que tiver: número do processo, intimações e documentos.</p></div></div>
+    <div class="passo"><span>02</span><div><b>Análise do caso</b><p>Estudo dos autos e das provas para entender a acusação e os riscos reais.</p><span class="pend">[A PREENCHER: a consulta/análise inicial é cobrada?]</span></div></div>
+    <div class="passo"><span>03</span><div><b>Estratégia e proposta</b><p>Explicação clara do caminho de defesa, das etapas e dos honorários, antes de qualquer contratação.</p></div></div>
+    <div class="passo"><span>04</span><div><b>Atuação e acompanhamento</b><p>Defesa em cada fase do processo, com atualizações sobre o andamento.</p></div></div>
+  </div>
+</section>
+
+<!-- 7 · URGENTE -->
+<section class="page dark urg">
+  <div class="wm" style="left:50%;top:62%;width:900px;height:627px;transform:translate(-50%,-50%)"></div>
+  <span class="eyebrow">Atendimento urgente</span>
+  <h2>Alguém foi preso?</h2>
+  <p class="sub">Nas primeiras horas, a defesa faz diferença.</p>
+  <div class="sit">
+    <div>Prisão em flagrante</div>
+    <div>Audiência de custódia</div>
+    <div>Cumprimento de mandado</div>
+    <div>Intimação para depor</div>
+  </div>
+  <div class="plantao"><small>Plantão</small><span class="pend">[A CONFIRMAR: há plantão? Em quais dias e horários? Se não houver, remover esta página]</span></div>
+  <div class="zap"><small>Fale agora pelo WhatsApp</small><b>(85) 98552-9186</b></div>
+</section>
+
+<!-- 8 · CONTRATO E COMPROMISSOS -->
+<section class="page light contr">
+  <div class="cab"><span class="eyebrow">Contratação</span><h2>Tudo combinado<br>por escrito</h2></div>
+  <div class="bloco1">
+    <h3>O contrato define</h3>
+    <div class="itens">
+      <div>Fases do processo cobertas</div>
+      <div>Audiências e sessões do Júri</div>
+      <div>Recursos e habeas corpus</div>
+      <div>Despesas e deslocamentos</div>
+    </div>
+  </div>
+  <div class="bloco2">
+    <h3>Compromissos</h3>
+    <div class="comp"><b>Sigilo</b><p>Tudo o que for relatado fica protegido pelo sigilo profissional.</p></div>
+    <div class="comp"><b>Franqueza</b><p>Riscos e chances explicados com clareza, sem promessa de resultado.</p></div>
+    <div class="comp"><b>Comunicação</b><div><p>Atualizações sobre cada movimentação relevante, pelo WhatsApp.</p><span class="pend">[A PREENCHER: prazo médio de resposta e frequência das atualizações]</span></div></div>
+    <div class="comp"><b>Honorários</b><div><p>Proposta individual e por escrito, conforme a complexidade do caso.</p><span class="pend">[A PREENCHER: formas de pagamento aceitas, se quiser exibir]</span></div></div>
+  </div>
+</section>
+
+<!-- 9 · PRÓXIMOS PASSOS -->
+<section class="page dark prox">
+  <div class="wm" style="left:50%;top:45%;width:900px;height:627px;transform:translate(-50%,-50%)"></div>
+  <span class="logo branca"></span>
+  <h2>Próximos passos</h2>
+  <div class="lista">
+    <div><span>1</span><div><b>Chame no WhatsApp</b><p>Conte brevemente o que aconteceu.</p></div></div>
+    <div><span>2</span><div><b>Envie os documentos</b><span class="pend">[A PREENCHER: lista dos documentos pedidos na contratação]</span></div></div>
+    <div><span>3</span><div><b>Receba a proposta</b><p>Escopo e honorários por escrito, sem compromisso.</p></div></div>
+    <div><span>4</span><div><b>Assine contrato e procuração</b><p>A partir daí, a defesa começa a atuar.</p></div></div>
+  </div>
+  <div class="canais">
+    <div><small>WhatsApp</small><b>(85) 98552-9186</b></div>
+    <div><small>Instagram</small><b>@pablo.kellermann</b></div>
+    <div><small>Escritório</small><span class="pend">[A PREENCHER: endereço]</span></div>
+    <div><small>Atendimento</small><span class="pend">[A PREENCHER: presencial, online ou ambos]</span></div>
+  </div>
+</section>
+
+</body>
+</html>
