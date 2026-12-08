@@ -70,12 +70,13 @@ body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;font-family
 .numeros .grande b{display:block;font-family:"Cormorant",serif;font-weight:500;font-size:290px;line-height:.8;color:#fff;letter-spacing:-.02em}
 .numeros .grande b sup{font-size:150px;color:var(--gold-l);vertical-align:top;position:relative;top:18px;margin-left:6px}
 .numeros .grande p{margin-top:28px;font-size:30px;font-family:"Cormorant",serif;font-style:italic;color:rgba(255,255,255,.85)}
-.numeros .linha{position:absolute;left:88px;right:88px;top:1030px;display:grid;grid-template-columns:1fr 1fr 1fr;
+.numeros .fonte{position:absolute;left:88px;bottom:56px;font-size:14px;color:rgba(255,255,255,.45)}
+.numeros .linha{position:absolute;left:88px;right:88px;top:1010px;display:grid;grid-template-columns:.8fr 1.1fr 1fr 1.1fr;
   border-top:1px solid rgba(255,255,255,.2)}
 .numeros .linha div{padding:30px 0 0}
-.numeros .linha div+div{padding-left:32px;border-left:1px solid rgba(255,255,255,.2)}
+.numeros .linha div+div{padding-left:26px;border-left:1px solid rgba(255,255,255,.2)}
 .numeros .linha b{display:block;font-family:"Cormorant",serif;font-weight:500;font-size:66px;line-height:1;color:var(--gold-l)}
-.numeros .linha small{display:block;margin-top:14px;font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.7);font-weight:500}
+.numeros .linha small{display:block;margin-top:14px;font-size:14px;letter-spacing:.16em;line-height:1.4;text-transform:uppercase;color:rgba(255,255,255,.7);font-weight:500}
 
 /* ---------- 4. áreas ---------- */
 .areas .cab{position:absolute;left:88px;right:88px;top:96px}
@@ -148,6 +149,19 @@ body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;font-family
 .ev small{display:block;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600}
 .ev b{display:block;font-family:"Cormorant",serif;font-weight:600;font-size:34px;color:var(--navy);margin-top:8px;line-height:1.1}
 .ev span{display:block;font-size:19px;color:#59616e;margin-top:6px;line-height:1.4}
+
+/* ---------- resultados ---------- */
+.result .foto{position:absolute;inset:0 0 auto 0;height:440px;background:url(img/audiencia.jpg) 60% 40%/cover no-repeat}
+.result .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,31,58,.6) 0%,rgba(11,31,58,.1) 35%,var(--navy) 100%)}
+.result .foto .eyebrow{position:absolute;top:64px;left:88px;color:#fff;z-index:2}
+.result .txt{position:absolute;left:88px;right:88px;top:330px}
+.result h2{font-family:"Cormorant",serif;font-weight:500;font-size:64px;line-height:1.02;max-width:820px}
+.cards{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-top:3px solid var(--gold-l);padding:26px 26px 28px;min-height:262px}
+.card .tag{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--gold-l)}
+.card h3{font-family:"Cormorant",serif;font-weight:600;font-size:34px;line-height:1.08;margin-top:12px}
+.card p{font-size:17px;line-height:1.5;color:rgba(255,255,255,.75);margin-top:12px}
+.result .aviso{margin-top:26px;font-size:14px;color:rgba(255,255,255,.5)}
 </style>
 </head>
 <body>
@@ -189,9 +203,11 @@ body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;font-family
   </div>
   <div class="linha">
     <div><b>11</b><small>Estados</small></div>
-    <div><b>2022</b><small>Início da advocacia</small></div>
-    <div><b>9</b><small>Frentes penais</small></div>
+    <div><b>24</b><small>Habeas Corpus no TJCE</small></div>
+    <div><b>9</b><small>Ações do Júri</small></div>
+    <div><b>8</b><small>Apelações criminais</small></div>
   </div>
+  <p class="fonte">Fontes: Escavador e e-SAJ do TJCE (1º e 2º graus), consulta em dezembro de 2026.</p>
   <span class="num">03</span>
 </section>
 
@@ -213,15 +229,18 @@ body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;font-family
   <span class="num">04</span>
 </section>
 
-<!-- 5 · ATUAÇÃO RECENTE -->
-<section class="page dark destaque">
-  <div class="foto"><span class="eyebrow">Atuação recente</span></div>
+<!-- 5 · RESULTADOS -->
+<section class="page dark result">
+  <div class="foto"><span class="eyebrow">Resultados recentes da defesa</span></div>
   <div class="txt">
-    <span class="selo">Parecer favorável do Ministério Público</span>
-    <h2>Relaxamento da prisão preventiva</h2>
-    <blockquote>“Em face do exposto, o Ministério Público manifesta-se pelo <mark>deferimento do pedido de relaxamento da prisão preventiva</mark> (…), c/c a aplicação da medida cautelar de monitoração eletrônica.”</blockquote>
-    <p class="ctx">Caso relacionado a operação policial contra organização criminosa no Ceará, noticiada pelo g1 Ceará em 20/08/2025. Identidade do assistido preservada.</p>
-    <p class="aviso">Resultados anteriores não garantem resultados futuros. Cada caso exige análise individual.</p>
+    <h2>Defesa técnica que se traduz em decisão</h2>
+    <div class="cards">
+      <div class="card"><span class="tag">Absolvição · Tribunal do Júri</span><h3>Acusado absolvido pelo Conselho de Sentença</h3><p>Homicídio qualificado tentado (art. 121, § 2º, IV, c/c art. 14, II, do CP). Comarca de Ocara/CE.</p></div>
+      <div class="card"><span class="tag">Absolvição · 30/11/2026</span><h3>Organização criminosa armada</h3><p>Pretensão punitiva julgada improcedente: absolvição da imputação do art. 2º, § 2º, da Lei nº 12.850/2013 (art. 386, VII, do CPP).</p></div>
+      <div class="card"><span class="tag">Liberdade · 16/10/2026</span><h3>Prisão preventiva revogada</h3><p>Revogação com base no art. 316 do CPP, mantidas cautelares do art. 319, I e IV. TJCE, 1º grau.</p></div>
+      <div class="card"><span class="tag">Parecer favorável · MP</span><h3>Relaxamento da preventiva</h3><p>Ministério Público pelo relaxamento da prisão, com monitoração eletrônica, em caso de operação contra organização criminosa.</p></div>
+    </div>
+    <p class="aviso">Identidade dos assistidos preservada. Resultados anteriores não garantem resultados futuros; cada caso exige análise individual.</p>
   </div>
   <span class="num">05</span>
 </section>
