@@ -89,6 +89,17 @@ def degrade(img, ini, fim=255, topo=0):
     return img
 
 
+def dissolver(bg, ph, ini, topo=0):
+    """Aplica a foto no topo da página, dissolvendo-a no fundo a partir de `ini`."""
+    w, h = ph.size
+    ph = degrade(ph, ini - 80, 150, topo=topo)
+    ys = np.arange(h)
+    m = (1 - np.clip((ys - ini) / (h - ini), 0, 1)) ** 1.3 * 255
+    mask = Image.fromarray(np.repeat(m[:, None], w, 1).astype(np.uint8), "L")
+    bg.paste(ph.convert("RGB"), (0, 0), mask)
+    return bg
+
+
 def wrap(d, txt, font, maxw):
     out = []
     for par in txt.split("\n"):
@@ -162,18 +173,15 @@ def p1_capa():
 
 def p2_sobre():
     img = fundo_navy()
-    retrato = cover(foto(f"{CL}/08.jpg", (160, 400, 920, 1290)), 440, 560, 0.5, 0.4)
-    retrato = ImageEnhance.Brightness(retrato).enhance(1.03)
-    img.paste(retrato, (W - 72 - 440, 170))
     d = ImageDraw.Draw(img)
-    d.rectangle((W - 72 - 440 - 14, 156, W - 72 + 14, 170 + 560 + 14), outline=GOLD, width=2)
     cabecalho(d, "Quem sou", 2)
-    y = titulo(d, (72, 190), "Prazer,\nsou Pablo\nKellermann.", 70)
-    f = F(SANS, 27)
+    y = titulo(d, (72, 200), "Prazer,\nsou Pablo Kellermann.", 76)
+    f = F(SANS, 32)
     y = paragrafo(d, (72, y + 10), "Advogado criminalista com atuação concentrada no "
-                  "Tribunal do Júri e na defesa em todas as fases da persecução penal.",
-                  f, 470)
-    y = 790
+                  "Tribunal do Júri e na defesa em todas as fases da persecução penal: "
+                  "da delegacia ao plenário, e do plenário aos Tribunais.",
+                  f, W - 144)
+    y = 720
     for rot, val in (("Inscrição", v("oab")), ("Formação", v("formacao")),
                      ("Atuação desde", v("anos_atuacao") if not DADOS["anos_atuacao"] else DADOS["anos_atuacao"] + " anos de advocacia"),
                      ("Base", v("cidade"))):
@@ -188,8 +196,8 @@ def p2_sobre():
 
 
 def p3_numeros():
-    img = cover(foto(f"{TJ}/07.jpg", (0, 330, 960, 1250)), W, H, 0.55, 0.3)
-    img = degrade(img, 330, 250, topo=260)
+    img = fundo_navy()
+    img = dissolver(img, cover(foto(f"{TJ}/01.jpg", (0, 430, 1080, 1100)), W, 820, 0.45, 0.4), 380, topo=240)
     d = ImageDraw.Draw(img)
     cabecalho(d, "Trajetória em números", 3)
     y = titulo(d, (72, 700), "Experiência que se\nconstrói na tribuna.", 64)
@@ -251,10 +259,7 @@ ETAPAS = [
 
 def p5_atuacao():
     img = fundo_navy()
-    a = cover(foto(f"{TJ}/05.jpg", (0, 320, 1080, 1180)), 528, 520, 0.55, 0.45)
-    b = cover(foto(f"{TJ}/11.jpg", (0, 320, 1080, 1170)), 528, 520, 0.5, 0.45)
-    img.paste(a, (0, 0)); img.paste(b, (552, 0))
-    img = degrade(img, 300, 255, topo=300)
+    img = dissolver(img, cover(foto(f"{TJ}/11.jpg", (0, 300, 1080, 1170)), W, 700, 0.5, 0.5), 330, topo=200)
     d = ImageDraw.Draw(img)
     cabecalho(d, "Como atuo", 5)
     y = titulo(d, (72, 560), "Do inquérito ao Tribunal", 62)
@@ -271,9 +276,7 @@ def p5_atuacao():
 
 
 def p6_contato():
-    img = cover(foto(f"{TJ}/01.jpg", (0, 450, 1080, 1090)), W, H, 0.4, 0.35)
-    img = ImageEnhance.Brightness(img.filter(ImageFilter.GaussianBlur(3))).enhance(0.6)
-    img = degrade(img, 120, 248, topo=200)
+    img = fundo_navy()
     d = ImageDraw.Draw(img)
     cabecalho(d, "Escritório e contato", 6)
     monograma(d, W / 2, 300, 1.1)
