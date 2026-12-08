@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Pablo Kellermann · Advogado Criminalista</title>
+<style>
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-garamond-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-garamond-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-garamond-latin-500-italic.woff2);font-weight:500;font-style:italic}
+@font-face{font-family:"InterL";src:url(fonts/Inter-Regular.otf);font-weight:400}
+@font-face{font-family:"InterL";src:url(fonts/Inter-Medium.otf);font-weight:500}
+@font-face{font-family:"InterL";src:url(fonts/Inter-SemiBold.otf);font-weight:600}
+
+:root{
+  --navy:#0b1f3a; --navy2:#071629; --ivory:#f6f2ea; --ink:#1b2433;
+  --gold:#b8955a; --gold-l:#d9bd8a; --muted:#6b7280; --rule:#d8cfbf;
+}
+@page{size:1080px 1350px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#555}
+body{font-family:"InterL",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.page{width:1080px;height:1350px;position:relative;overflow:hidden;page-break-after:always;break-after:page}
+.page:last-child{page-break-after:auto;break-after:auto}
+.serif{font-family:"Cormorant",serif}
+.eyebrow{font-size:17px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.rule{width:64px;height:2px;background:var(--gold)}
+.folio{position:absolute;left:88px;right:88px;bottom:56px;display:flex;justify-content:space-between;
+  font-size:14px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+.dark{background:var(--navy);color:#fff}
+.dark .folio{color:rgba(255,255,255,.55)}
+.light{background:var(--ivory)}
+.light .folio{color:var(--muted);border-top:1px solid var(--rule);padding-top:22px}
+.dark .folio{border-top:1px solid rgba(255,255,255,.16);padding-top:22px}
+.mono{font-family:"Cormorant",serif;font-weight:600;letter-spacing:.02em}
+
+/* ---------- 1. capa ---------- */
+.capa .foto{position:absolute;inset:0 0 auto 0;height:900px;
+  background:url(img/pablo-beca.jpg) center 18%/cover no-repeat}
+.capa .foto::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(7,22,41,.55) 0%,rgba(7,22,41,0) 22%,rgba(7,22,41,0) 55%,var(--navy) 100%)}
+.capa .topo{position:absolute;top:64px;left:88px;right:88px;display:flex;justify-content:space-between;align-items:center}
+.capa .topo .mono{font-size:46px;color:#fff;border:1.5px solid rgba(255,255,255,.7);padding:4px 14px 2px}
+.capa .topo .eyebrow{color:#fff;opacity:.85}
+.capa .bloco{position:absolute;left:88px;right:88px;top:860px}
+.capa h1{font-family:"Cormorant",serif;font-weight:500;font-size:124px;line-height:.92;letter-spacing:-.01em}
+.capa .cargo{margin-top:34px;display:flex;align-items:center;gap:22px}
+.capa .cargo span{font-size:20px;letter-spacing:.3em;text-transform:uppercase;font-weight:500}
+.capa .cargo i{width:1px;height:22px;background:var(--gold)}
+.capa .cargo .oab{color:var(--gold-l)}
+.capa .lema{margin-top:30px;font-family:"Cormorant",serif;font-style:italic;font-size:34px;color:rgba(255,255,255,.8)}
+
+/* ---------- 2. sobre ---------- */
+.sobre .faixa{position:absolute;left:0;right:0;top:0;height:560px;
+  background:url(img/pablo-plenario.jpg) 30% 30%/cover no-repeat}
+.sobre .faixa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,22,41,.35),rgba(7,22,41,0) 35%)}
+.sobre .faixa .eyebrow{position:absolute;top:64px;left:88px;color:#fff;z-index:2}
+.sobre .txt{position:absolute;left:88px;right:88px;top:630px}
+.sobre h2{font-family:"Cormorant",serif;font-weight:500;font-size:64px;line-height:1.08;color:var(--navy);margin-top:26px}
+.sobre p{font-size:23px;line-height:1.62;color:#3a4352;margin-top:30px;max-width:880px}
+.fatos{position:absolute;left:88px;right:88px;top:1078px;display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.fatos div{padding:26px 0 24px}
+.fatos div+div{border-left:1px solid var(--rule);padding-left:30px}
+.fatos b{display:block;font-family:"Cormorant",serif;font-weight:600;font-size:38px;color:var(--navy);line-height:1}
+.fatos small{display:block;margin-top:10px;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:500}
+
+/* ---------- 3. áreas ---------- */
+.areas .cab{position:absolute;left:88px;right:88px;top:96px}
+.areas h2{font-family:"Cormorant",serif;font-weight:500;font-size:82px;line-height:1;color:var(--navy);margin-top:24px}
+.areas .lista{position:absolute;left:88px;right:88px;top:330px;display:grid;grid-template-columns:1fr 1fr;column-gap:64px}
+.item{border-top:1px solid var(--rule);padding:26px 0 28px;display:grid;grid-template-columns:62px 1fr;min-height:205px}
+.item .n{font-family:"Cormorant",serif;font-size:30px;color:var(--gold);font-weight:600;line-height:1.1}
+.item h3{font-family:"Cormorant",serif;font-weight:600;font-size:33px;line-height:1.08;color:var(--navy)}
+.item p{font-size:18px;line-height:1.5;color:#59616e;margin-top:10px}
+
+/* ---------- 4. atuação ---------- */
+.atuacao .foto{position:absolute;inset:0 0 auto 0;height:600px;background:url(img/tjce.jpg) center 30%/cover no-repeat}
+.atuacao .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,31,58,.55) 0%,rgba(11,31,58,.05) 30%,rgba(11,31,58,.2) 60%,var(--navy) 100%)}
+.atuacao .foto .eyebrow{position:absolute;top:64px;left:88px;color:#fff;z-index:2}
+.atuacao .txt{position:absolute;left:88px;right:88px;top:560px}
+.atuacao h2{font-family:"Cormorant",serif;font-weight:500;font-size:76px;line-height:1}
+.etapas{margin-top:48px;position:relative}
+.etapa{display:grid;grid-template-columns:110px 1fr;padding:22px 0;border-top:1px solid rgba(255,255,255,.14)}
+.etapa:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
+.etapa .n{font-family:"Cormorant",serif;font-weight:500;font-size:52px;color:var(--gold-l);line-height:1}
+.etapa h3{font-family:"Cormorant",serif;font-weight:600;font-size:36px;line-height:1.1}
+.etapa p{font-size:19px;color:rgba(255,255,255,.7);margin-top:6px}
+
+/* ---------- 5. contato ---------- */
+.contato{background:radial-gradient(ellipse at 50% 30%,#13305a 0%,var(--navy) 55%,var(--navy2) 100%)}
+.contato .centro{position:absolute;left:88px;right:88px;top:170px;text-align:center}
+.contato .mono{display:inline-block;font-size:78px;color:#fff;border:1.5px solid var(--gold);padding:6px 26px 2px}
+.contato h2{font-family:"Cormorant",serif;font-weight:500;font-size:72px;margin-top:56px;line-height:1}
+.contato .sub{margin-top:22px;font-size:18px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-l);font-weight:500}
+.canais{margin:84px auto 0;width:720px;text-align:left}
+.canal{display:flex;justify-content:space-between;align-items:baseline;padding:30px 0;border-top:1px solid rgba(255,255,255,.16)}
+.canal:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
+.canal span{font-size:15px;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.6);font-weight:500}
+.canal b{font-family:"Cormorant",serif;font-weight:600;font-size:44px}
+.contato .nota{margin-top:70px;font-family:"Cormorant",serif;font-style:italic;font-size:30px;color:rgba(255,255,255,.78)}
+.contato .disc{margin-top:14px;font-size:14px;color:rgba(255,255,255,.45);letter-spacing:.04em}
+</style>
+</head>
+<body>
+
+<!-- 1 · CAPA -->
+<section class="page dark capa">
+  <div class="foto"></div>
+  <div class="topo"><span class="mono">PK</span><span class="eyebrow">Advocacia Criminal</span></div>
+  <div class="bloco">
+    <h1>Pablo<br>Kellermann</h1>
+    <div class="cargo"><span>Advogado Criminalista</span><i></i><span class="oab">OAB/CE 46.497</span></div>
+    <p class="lema">Defesa técnica do inquérito à sustentação oral no Tribunal.</p>
+  </div>
+  <div class="folio"><span>Apresentação profissional</span><span>01</span></div>
+</section>
+
+<!-- 2 · SOBRE -->
+<section class="page light sobre">
+  <div class="faixa"><span class="eyebrow">Quem sou</span></div>
+  <div class="txt">
+    <div class="rule"></div>
+    <h2>Advocacia criminal com foco no Tribunal do Júri.</h2>
+    <p>Sou advogado criminalista inscrito na OAB/CE sob o nº 46.497, em atuação desde 2022. Concentro meu trabalho no Tribunal do Júri e na defesa criminal em todas as fases da persecução penal: da delegacia ao plenário, e do plenário aos Tribunais.</p>
+  </div>
+  <div class="fatos">
+    <div><b>OAB/CE 46.497</b><small>Inscrição</small></div>
+    <div><b>Desde 2022</b><small>Advocacia criminal</small></div>
+    <div><b>Tribunal do Júri</b><small>Área de foco</small></div>
+  </div>
+  <div class="folio"><span>Pablo Kellermann · Advocacia Criminal</span><span>02</span></div>
+</section>
+
+<!-- 3 · ÁREAS -->
+<section class="page light areas">
+  <div class="cab"><span class="eyebrow">Áreas de atuação</span><h2>Onde posso ajudar</h2></div>
+  <div class="lista">
+    <div class="item"><span class="n">01</span><div><h3>Tribunal do Júri</h3><p>Crimes dolosos contra a vida, da primeira fase ao plenário.</p></div></div>
+    <div class="item"><span class="n">02</span><div><h3>Prisões e Habeas Corpus</h3><p>Audiência de custódia, liberdade provisória e revogação de prisão preventiva.</p></div></div>
+    <div class="item"><span class="n">03</span><div><h3>Lei de Drogas</h3><p>Defesa em processos da Lei nº 11.343/2006.</p></div></div>
+    <div class="item"><span class="n">04</span><div><h3>Estatuto do Desarmamento</h3><p>Posse e porte de arma de fogo (Lei nº 10.826/2003).</p></div></div>
+    <div class="item"><span class="n">05</span><div><h3>Violência doméstica</h3><p>Lei Maria da Penha (Lei nº 11.340/2006) e medidas protetivas.</p></div></div>
+    <div class="item"><span class="n">06</span><div><h3>Organização criminosa e lavagem</h3><p>Leis nº 12.850/2013 e nº 9.613/1998.</p></div></div>
+    <div class="item"><span class="n">07</span><div><h3>Execução penal</h3><p>Progressão de regime, livramento condicional e demais direitos na execução.</p></div></div>
+    <div class="item"><span class="n">08</span><div><h3>Recursos nos Tribunais</h3><p>Apelação, recurso em sentido estrito e sustentação oral.</p></div></div>
+  </div>
+  <div class="folio"><span>Pablo Kellermann · Advocacia Criminal</span><span>03</span></div>
+</section>
+
+<!-- 4 · ATUAÇÃO -->
+<section class="page dark atuacao">
+  <div class="foto"><span class="eyebrow">Como atuo</span></div>
+  <div class="txt">
+    <div class="rule"></div>
+    <h2 style="margin-top:26px">Do inquérito ao Tribunal</h2>
+    <div class="etapas">
+      <div class="etapa"><span class="n">I</span><div><h3>Inquérito</h3><p>Acompanhamento desde a delegacia.</p></div></div>
+      <div class="etapa"><span class="n">II</span><div><h3>Instrução</h3><p>Resposta à acusação e audiências.</p></div></div>
+      <div class="etapa"><span class="n">III</span><div><h3>Plenário do Júri</h3><p>Estratégia, debates e quesitação.</p></div></div>
+      <div class="etapa"><span class="n">IV</span><div><h3>Tribunais</h3><p>Recursos e sustentação oral no TJCE.</p></div></div>
+    </div>
+  </div>
+  <div class="folio"><span>Pablo Kellermann · Advocacia Criminal</span><span>04</span></div>
+</section>
+
+<!-- 5 · CONTATO -->
+<section class="page dark contato">
+  <div class="centro">
+    <span class="mono">PK</span>
+    <h2>Vamos conversar</h2>
+    <div class="sub">Pablo Kellermann · Advocacia Especializada</div>
+    <div class="canais">
+      <div class="canal"><span>WhatsApp</span><b>(85) 98552-9186</b></div>
+      <div class="canal"><span>Instagram</span><b>@pablo.kellermann</b></div>
+      <div class="canal"><span>Inscrição</span><b>OAB/CE 46.497</b></div>
+    </div>
+    <p class="nota">Atendimento reservado, com sigilo profissional.</p>
+    <p class="disc">Material de caráter informativo. Cada caso exige análise individual.</p>
+  </div>
+  <div class="folio"><span>Advocacia Criminal</span><span>05</span></div>
+</section>
+
+</body>
+</html>

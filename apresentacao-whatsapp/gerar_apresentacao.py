@@ -13,9 +13,10 @@ import numpy as np, os
 DADOS = {
     "nome": "Pablo Kellermann",
     "titulo": "Advogado Criminalista",
-    "oab": "",                      # ex.: "OAB/CE 00.000"
+    "oab": "OAB/CE 46.497",
     "cidade": "",                   # ex.: "Fortaleza – CE"
     "anos_atuacao": "",             # ex.: "10+"
+    "desde": "2022",
     "processos": "",                # ex.: "500+"
     "juris": "",                    # ex.: "80+"  (sessões plenárias realizadas)
     "formacao": "",                 # ex.: "Pós-graduado em Ciências Criminais"
