@@ -51,7 +51,7 @@ body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;font-family
 .bio .inner{position:absolute;left:100px;right:100px;top:140px}
 .bio .abre{font-family:"Cormorant",serif;font-weight:500;font-size:80px;line-height:1.04;color:var(--navy);margin-top:34px}
 .bio .abre em{font-style:italic;color:var(--gold)}
-.bio .texto{margin-top:60px;font-size:28px;line-height:1.66;color:#333d4d}
+.bio .texto{margin-top:56px;font-size:26px;line-height:1.66;color:#333d4d}
 .bio .texto::before{content:"";display:block;width:64px;height:2px;background:var(--gold);margin-bottom:44px}
 .bio .texto p+p{margin-top:26px}
 .bio .texto p:first-child::first-letter{font-family:"Cormorant",serif;font-weight:600;float:left;font-size:128px;line-height:.8;
@@ -79,7 +79,7 @@ body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;font-family
 
 /* ---------- 4. áreas ---------- */
 .areas .cab{position:absolute;left:88px;right:88px;top:96px}
-.areas h2{font-family:"Cormorant",serif;font-weight:500;font-size:82px;line-height:1;color:var(--navy);margin-top:24px}
+.areas h2{font-family:"Cormorant",serif;font-weight:500;font-size:76px;line-height:1.02;color:var(--navy);margin-top:24px}
 .areas .lista{position:absolute;left:88px;right:88px;top:330px;display:grid;grid-template-columns:1fr 1fr;column-gap:64px}
 .item{border-top:1px solid var(--rule);padding:26px 0 28px;display:grid;grid-template-columns:62px 1fr;min-height:205px}
 .item .n{font-family:"Cormorant",serif;font-size:30px;color:var(--gold);font-weight:600;line-height:1.1}
@@ -120,6 +120,34 @@ body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;font-family
 .canal span{font-size:15px;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.6);font-weight:500}
 .canal b{font-family:"Cormorant",serif;font-weight:600;font-size:44px}
 .contato .nota{margin-top:70px;font-family:"Cormorant",serif;font-style:italic;font-size:32px;color:rgba(255,255,255,.82)}
+
+/* ---------- áreas em grade ---------- */
+.grade{position:absolute;left:88px;right:88px;top:390px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.area{background:#fff;border:1px solid #e6dfd1;border-top:3px solid var(--gold);padding:26px 24px 24px;min-height:248px}
+.area .n{font-family:"Cormorant",serif;font-size:26px;color:var(--gold);font-weight:600}
+.area h3{font-family:"Cormorant",serif;font-weight:600;font-size:31px;line-height:1.05;color:var(--navy);margin-top:10px}
+.area p{font-size:17px;line-height:1.5;color:#59616e;margin-top:12px}
+/* ---------- destaque ---------- */
+.destaque .foto{position:absolute;inset:0 0 auto 0;height:620px;background:url(img/audiencia.jpg) 60% 40%/cover no-repeat}
+.destaque .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,31,58,.55) 0%,rgba(11,31,58,0) 30%,rgba(11,31,58,.25) 60%,var(--navy) 100%)}
+.destaque .foto .eyebrow{position:absolute;top:64px;left:88px;color:#fff;z-index:2}
+.destaque .txt{position:absolute;left:88px;right:88px;top:560px}
+.selo{display:inline-block;font-size:15px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--navy);background:var(--gold-l);padding:10px 18px}
+.destaque h2{font-family:"Cormorant",serif;font-weight:500;font-size:70px;line-height:1.02;margin-top:26px}
+.destaque blockquote{margin-top:34px;padding:30px 34px;background:#f6f2ea;color:#1b2433;font-family:"Cormorant",serif;font-size:31px;line-height:1.4;border-left:4px solid var(--gold)}
+.destaque mark{background:linear-gradient(transparent 55%,#f1d98f 55%);color:inherit}
+.destaque .ctx{margin-top:26px;font-size:19px;line-height:1.55;color:rgba(255,255,255,.8)}
+.destaque .aviso{margin-top:14px;font-size:15px;color:rgba(255,255,255,.5)}
+/* ---------- trajetória ---------- */
+.traj .faixa{position:absolute;inset:0 0 auto 0;height:430px;background:url(img/tjce.jpg) center 35%/cover no-repeat}
+.traj .faixa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,31,58,.6),rgba(11,31,58,.1) 50%,rgba(246,242,234,0) 80%,var(--ivory) 100%)}
+.traj .faixa .eyebrow{position:absolute;top:64px;left:88px;color:#fff;z-index:2}
+.traj .colunas{position:absolute;left:88px;right:88px;top:480px;display:grid;grid-template-columns:1.15fr 1fr;column-gap:64px}
+.traj .tit{font-family:"Cormorant",serif;font-weight:500;font-size:54px;color:var(--navy);margin-bottom:18px}
+.ev{border-top:1px solid var(--rule);padding:24px 0 26px}
+.ev small{display:block;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.ev b{display:block;font-family:"Cormorant",serif;font-weight:600;font-size:34px;color:var(--navy);margin-top:8px;line-height:1.1}
+.ev span{display:block;font-size:19px;color:#59616e;margin-top:6px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -132,7 +160,7 @@ body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;font-family
     <div class="pre">Advogado Criminalista · OAB/CE 46.497</div>
     <h1>Pablo Kellermann</h1>
     <div class="div"></div>
-    <p class="lema">Cada fase do processo<br>é uma oportunidade de defesa.</p>
+    <p class="lema">Defesa criminal estratégica,<br>da investigação aos Tribunais.</p>
   </div>
 </section>
 
@@ -141,10 +169,10 @@ body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;font-family
   <div class="wm" style="right:-170px;top:40px;width:760px;height:530px"></div>
   <div class="inner">
     <span class="eyebrow">Biografia</span>
-    <p class="abre">No Tribunal do Júri, a defesa fala por uma vida diante de <em>sete jurados.</em></p>
+    <p class="abre">Conhecer a acusação por dentro <em>fortalece a defesa.</em></p>
     <div class="texto">
-      <p>Sou advogado criminalista, inscrito na OAB/CE sob o nº 46.497. Desde 2022, dedico a minha advocacia à defesa criminal, com atenção especial ao Tribunal do Júri, onde a preparação técnica e a palavra da defesa fazem toda a diferença.</p>
-      <p>Nesse período, atuei em mais de 570 processos, em 11 estados, a maior parte no Ceará. Acompanho cada caso da delegacia ao plenário, e do plenário à sustentação oral nos Tribunais.</p>
+      <p>Sou advogado criminalista, inscrito na OAB/CE sob o nº 46.497, e sócio do KBMSM Advogados Associados. Antes da advocacia, fui estagiário concursado do Ministério Público do Ceará, na 4ª Promotoria Criminal de Fortaleza, elaborando denúncias, memoriais, apelações e pareceres.</p>
+      <p>Desde 2022, atuei em mais de 570 processos, em 11 estados, da investigação policial e das prisões em flagrante ao plenário do Júri e aos Tribunais.</p>
     </div>
   </div>
   <div class="assina"><b>Pablo Kellermann</b><i></i><span>OAB/CE 46.497</span></div>
@@ -154,7 +182,7 @@ body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;font-family
 <!-- 3 · NÚMEROS -->
 <section class="page dark numeros">
   <div class="foto"></div>
-  <span class="eyebrow">Trajetória</span>
+  <span class="eyebrow">Trajetória em números</span>
   <div class="grande">
     <b>570<sup>+</sup></b>
     <p>processos em que atuei como advogado</p>
@@ -162,7 +190,7 @@ body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;font-family
   <div class="linha">
     <div><b>11</b><small>Estados</small></div>
     <div><b>2022</b><small>Início da advocacia</small></div>
-    <div><b>Júri</b><small>Área de foco</small></div>
+    <div><b>9</b><small>Frentes penais</small></div>
   </div>
   <span class="num">03</span>
 </section>
@@ -170,38 +198,55 @@ body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;font-family
 <!-- 4 · ÁREAS -->
 <section class="page light areas">
   <div class="wm" style="right:-160px;bottom:-60px;width:820px;height:571px"></div>
-  <div class="cab"><span class="eyebrow">Áreas</span><h2>Atuação criminal</h2></div>
-  <div class="lista">
-    <div class="item"><span class="n">01</span><div><h3>Tribunal do Júri</h3><p>Crimes dolosos contra a vida, da primeira fase ao plenário.</p></div></div>
-    <div class="item"><span class="n">02</span><div><h3>Prisões e Habeas Corpus</h3><p>Audiência de custódia, liberdade provisória e revogação de prisão preventiva.</p></div></div>
-    <div class="item"><span class="n">03</span><div><h3>Lei de Drogas</h3><p>Defesa em processos da Lei nº 11.343/2006.</p></div></div>
-    <div class="item"><span class="n">04</span><div><h3>Estatuto do Desarmamento</h3><p>Posse e porte de arma de fogo (Lei nº 10.826/2003).</p></div></div>
-    <div class="item"><span class="n">05</span><div><h3>Violência doméstica</h3><p>Lei Maria da Penha (Lei nº 11.340/2006) e medidas protetivas.</p></div></div>
-    <div class="item"><span class="n">06</span><div><h3>Organização criminosa e lavagem</h3><p>Leis nº 12.850/2013 e nº 9.613/1998.</p></div></div>
-    <div class="item"><span class="n">07</span><div><h3>Execução penal</h3><p>Progressão de regime, livramento condicional e demais direitos na execução.</p></div></div>
-    <div class="item"><span class="n">08</span><div><h3>Recursos nos Tribunais</h3><p>Apelação, recurso em sentido estrito e sustentação oral.</p></div></div>
+  <div class="cab"><span class="eyebrow">Áreas de atuação</span><h2>Direito Penal e<br>Processual Penal</h2></div>
+  <div class="grade">
+    <div class="area"><span class="n">01</span><h3>Tribunal do Júri</h3><p>Crimes dolosos contra a vida, da primeira fase ao plenário.</p></div>
+    <div class="area"><span class="n">02</span><h3>Prisões e Habeas Corpus</h3><p>Flagrante, audiência de custódia, relaxamento e revogação de preventiva.</p></div>
+    <div class="area"><span class="n">03</span><h3>Lei de Drogas</h3><p>Lei nº 11.343/2006.</p></div>
+    <div class="area"><span class="n">04</span><h3>Crime organizado e lavagem</h3><p>Leis nº 12.850/2013, 9.613/1998 e 15.358/2026.</p></div>
+    <div class="area"><span class="n">05</span><h3>Estatuto do Desarmamento</h3><p>Lei nº 10.826/2003.</p></div>
+    <div class="area"><span class="n">06</span><h3>Violência doméstica</h3><p>Lei Maria da Penha, Lei nº 11.340/2006.</p></div>
+    <div class="area"><span class="n">07</span><h3>Juizados Especiais Criminais</h3><p>Lei nº 9.099/1995.</p></div>
+    <div class="area"><span class="n">08</span><h3>Execução penal</h3><p>Lei nº 7.210/1984: progressão, livramento e benefícios.</p></div>
+    <div class="area"><span class="n">09</span><h3>Recursos e Tribunais</h3><p>Apelação, RESE, Habeas Corpus e sustentação oral.</p></div>
   </div>
   <span class="num">04</span>
 </section>
 
-<!-- 5 · ATUAÇÃO -->
-<section class="page dark atuacao">
-  <div class="wm" style="right:-150px;bottom:40px;width:720px;height:502px"></div>
-  <div class="foto"><span class="eyebrow">Como atuo</span></div>
+<!-- 5 · ATUAÇÃO RECENTE -->
+<section class="page dark destaque">
+  <div class="foto"><span class="eyebrow">Atuação recente</span></div>
   <div class="txt">
-    <div class="rule"></div>
-    <h2>Do inquérito ao Tribunal</h2>
-    <div class="etapas">
-      <div class="etapa"><span class="n">I</span><div><h3>Inquérito</h3><p>Acompanhamento desde a delegacia.</p></div></div>
-      <div class="etapa"><span class="n">II</span><div><h3>Instrução</h3><p>Resposta à acusação e audiências.</p></div></div>
-      <div class="etapa"><span class="n">III</span><div><h3>Plenário do Júri</h3><p>Estratégia, debates e quesitação.</p></div></div>
-      <div class="etapa"><span class="n">IV</span><div><h3>Tribunais</h3><p>Recursos e sustentação oral no TJCE.</p></div></div>
-    </div>
+    <span class="selo">Parecer favorável do Ministério Público</span>
+    <h2>Relaxamento da prisão preventiva</h2>
+    <blockquote>“Em face do exposto, o Ministério Público manifesta-se pelo <mark>deferimento do pedido de relaxamento da prisão preventiva</mark> (…), c/c a aplicação da medida cautelar de monitoração eletrônica.”</blockquote>
+    <p class="ctx">Caso relacionado a operação policial contra organização criminosa no Ceará, noticiada pelo g1 Ceará em 20/08/2025. Identidade do assistido preservada.</p>
+    <p class="aviso">Resultados anteriores não garantem resultados futuros. Cada caso exige análise individual.</p>
   </div>
   <span class="num">05</span>
 </section>
 
-<!-- 6 · PARCERIAS -->
+<!-- 6 · TRAJETÓRIA E FORMAÇÃO -->
+<section class="page light traj">
+  <div class="wm" style="right:-150px;bottom:-40px;width:820px;height:571px"></div>
+  <div class="faixa"><span class="eyebrow">Trajetória e formação</span></div>
+  <div class="colunas">
+    <div>
+      <h3 class="tit">Experiência</h3>
+      <div class="ev"><small>Atual</small><b>Sócio</b><span>KBMSM Advogados Associados</span></div>
+      <div class="ev"><small>Anterior</small><b>Sócio</b><span>Oliveira &amp; Kellermann Advogados Associados</span></div>
+      <div class="ev"><small>2018 – 2019</small><b>Estagiário concursado</b><span>MP/CE · 4ª Promotoria Criminal de Fortaleza</span></div>
+    </div>
+    <div>
+      <h3 class="tit">Formação</h3>
+      <div class="ev"><small>Pós-graduação</small><b>Direito e Processo Penal</b><span>UNIFOR</span></div>
+      <div class="ev"><small>Graduação</small><b>Bacharel em Direito</b><span>Unigrande</span></div>
+    </div>
+  </div>
+  <span class="num">06</span>
+</section>
+
+<!-- 7 · PARCERIAS -->
 <section class="page light parcerias">
   <div class="wm" style="right:-150px;bottom:-40px;width:820px;height:571px"></div>
   <div class="cab"><span class="eyebrow">Parcerias</span>
@@ -209,14 +254,15 @@ body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;font-family
     <p class="intro">Estou aberto a parcerias com advogados e escritórios, com divisão clara de responsabilidades e de honorários, ajustada previamente por escrito.</p>
   </div>
   <div class="plista">
-    <div class="pitem"><span class="n">01</span><div><h3>Tribunal do Júri</h3><p>Atuação conjunta na preparação do caso e na sessão plenária.</p></div></div>
-    <div class="pitem"><span class="n">02</span><div><h3>Tribunais</h3><p>Recursos, memoriais e sustentação oral no TJCE.</p></div></div>
-    <div class="pitem"><span class="n">03</span><div><h3>Audiências e diligências</h3><p>Correspondência em audiências criminais e acompanhamento de prisões em flagrante.</p></div></div>
+    <div class="pitem"><span class="n">01</span><div><h3>Defesa criminal em todas as fases</h3><p>Atuação conjunta da investigação à sentença.</p></div></div>
+    <div class="pitem"><span class="n">02</span><div><h3>Prisões e urgências</h3><p>Flagrantes, audiências de custódia e Habeas Corpus.</p></div></div>
+    <div class="pitem"><span class="n">03</span><div><h3>Tribunal do Júri</h3><p>Preparação do caso e atuação conjunta em plenário.</p></div></div>
+    <div class="pitem"><span class="n">04</span><div><h3>Tribunais e audiências</h3><p>Recursos e sustentação oral no TJCE; correspondência em audiências criminais.</p></div></div>
   </div>
-  <span class="num">06</span>
+  <span class="num">07</span>
 </section>
 
-<!-- 7 · CONTATO -->
+<!-- 8 · CONTATO -->
 <section class="page dark contato">
   <div class="wm" style="left:50%;top:50%;width:900px;height:627px;transform:translate(-50%,-50%)"></div>
   <div class="centro">
