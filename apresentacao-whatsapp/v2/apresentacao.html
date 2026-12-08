@@ -33,12 +33,19 @@ body{font-family:"InterL",sans-serif;color:var(--ink);-webkit-font-smoothing:ant
 .dark .folio{border-top:1px solid rgba(255,255,255,.16);padding-top:22px}
 .mono{font-family:"Cormorant",serif;font-weight:600;letter-spacing:.02em}
 
+.wm{position:absolute;z-index:0;pointer-events:none;background:center/contain no-repeat}
+.light .wm{background-image:url(img/pk-azul.png);opacity:.055}
+.dark .wm{background-image:url(img/pk-branca.png);opacity:.06}
+.page>*:not(.wm){z-index:1}
+.logo{display:block;background:center/contain no-repeat}
+.logo.branca{background-image:url(img/logo-branca.png)}
+
 /* ---------- 1. capa ---------- */
 .capa .foto{position:absolute;inset:0 0 auto 0;height:900px;
   background:url(img/pablo-beca.jpg) center 18%/cover no-repeat}
 .capa .foto::after{content:"";position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(7,22,41,.55) 0%,rgba(7,22,41,0) 22%,rgba(7,22,41,0) 55%,var(--navy) 100%)}
-.capa .topo{position:absolute;top:64px;left:88px;right:88px;display:flex;justify-content:space-between;align-items:center}
+.capa .topo{position:absolute;top:54px;left:88px;right:88px;display:flex;justify-content:space-between;align-items:center}
 .capa .topo .mono{font-size:46px;color:#fff;border:1.5px solid rgba(255,255,255,.7);padding:4px 14px 2px}
 .capa .topo .eyebrow{color:#fff;opacity:.85}
 .capa .bloco{position:absolute;left:88px;right:88px;top:860px}
@@ -88,11 +95,11 @@ body{font-family:"InterL",sans-serif;color:var(--ink);-webkit-font-smoothing:ant
 
 /* ---------- 5. contato ---------- */
 .contato{background:radial-gradient(ellipse at 50% 30%,#13305a 0%,var(--navy) 55%,var(--navy2) 100%)}
-.contato .centro{position:absolute;left:88px;right:88px;top:170px;text-align:center}
+.contato .centro{position:absolute;left:88px;right:88px;top:120px;text-align:center}
 .contato .mono{display:inline-block;font-size:78px;color:#fff;border:1.5px solid var(--gold);padding:6px 26px 2px}
 .contato h2{font-family:"Cormorant",serif;font-weight:500;font-size:72px;margin-top:56px;line-height:1}
 .contato .sub{margin-top:22px;font-size:18px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-l);font-weight:500}
-.canais{margin:84px auto 0;width:720px;text-align:left}
+.canais{margin:60px auto 0;width:720px;text-align:left}
 .canal{display:flex;justify-content:space-between;align-items:baseline;padding:30px 0;border-top:1px solid rgba(255,255,255,.16)}
 .canal:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
 .canal span{font-size:15px;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.6);font-weight:500}
@@ -105,8 +112,9 @@ body{font-family:"InterL",sans-serif;color:var(--ink);-webkit-font-smoothing:ant
 
 <!-- 1 · CAPA -->
 <section class="page dark capa">
+  <div class="wm" style="right:-120px;top:930px;width:620px;height:432px"></div>
   <div class="foto"></div>
-  <div class="topo"><span class="mono">PK</span><span class="eyebrow">Advocacia Criminal</span></div>
+  <div class="topo"><span class="logo branca" style="width:250px;height:140px"></span><span class="eyebrow">Advocacia Criminal</span></div>
   <div class="bloco">
     <h1>Pablo<br>Kellermann</h1>
     <div class="cargo"><span>Advogado Criminalista</span><i></i><span class="oab">OAB/CE 46.497</span></div>
@@ -117,6 +125,7 @@ body{font-family:"InterL",sans-serif;color:var(--ink);-webkit-font-smoothing:ant
 
 <!-- 2 · SOBRE -->
 <section class="page light sobre">
+  <div class="wm" style="right:-140px;top:560px;width:720px;height:502px"></div>
   <div class="faixa"><span class="eyebrow">Quem sou</span></div>
   <div class="txt">
     <div class="rule"></div>
@@ -133,6 +142,7 @@ body{font-family:"InterL",sans-serif;color:var(--ink);-webkit-font-smoothing:ant
 
 <!-- 3 · ÁREAS -->
 <section class="page light areas">
+  <div class="wm" style="right:-160px;bottom:-60px;width:820px;height:571px"></div>
   <div class="cab"><span class="eyebrow">Áreas de atuação</span><h2>Onde posso ajudar</h2></div>
   <div class="lista">
     <div class="item"><span class="n">01</span><div><h3>Tribunal do Júri</h3><p>Crimes dolosos contra a vida, da primeira fase ao plenário.</p></div></div>
@@ -149,6 +159,7 @@ body{font-family:"InterL",sans-serif;color:var(--ink);-webkit-font-smoothing:ant
 
 <!-- 4 · ATUAÇÃO -->
 <section class="page dark atuacao">
+  <div class="wm" style="right:-150px;bottom:40px;width:720px;height:502px"></div>
   <div class="foto"><span class="eyebrow">Como atuo</span></div>
   <div class="txt">
     <div class="rule"></div>
@@ -165,10 +176,10 @@ body{font-family:"InterL",sans-serif;color:var(--ink);-webkit-font-smoothing:ant
 
 <!-- 5 · CONTATO -->
 <section class="page dark contato">
+  <div class="wm" style="left:50%;top:50%;width:900px;height:627px;transform:translate(-50%,-50%)"></div>
   <div class="centro">
-    <span class="mono">PK</span>
+    <span class="logo branca" style="width:520px;height:291px;margin:0 auto"></span>
     <h2>Vamos conversar</h2>
-    <div class="sub">Pablo Kellermann · Advocacia Especializada</div>
     <div class="canais">
       <div class="canal"><span>WhatsApp</span><b>(85) 98552-9186</b></div>
       <div class="canal"><span>Instagram</span><b>@pablo.kellermann</b></div>
