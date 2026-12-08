@@ -145,8 +145,8 @@ body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;font-family
 /* 9 · próximos passos */
 .prox .logo{position:absolute;top:70px;left:50%;transform:translateX(-50%);width:230px;height:129px}
 .prox h2{position:absolute;left:88px;right:88px;top:250px;text-align:center;font-family:"Cormorant",serif;font-weight:500;font-size:80px;line-height:1}
-.prox .lista{position:absolute;left:88px;right:88px;top:400px}
-.prox .lista>div{display:grid;grid-template-columns:70px 1fr;padding:32px 0;border-top:1px solid rgba(255,255,255,.16)}
+.prox .lista{position:absolute;left:88px;right:88px;top:370px}
+.prox .lista>div{display:grid;grid-template-columns:70px 1fr;padding:24px 0;border-top:1px solid rgba(255,255,255,.16)}
 .prox .lista>div>span{font-family:"Cormorant",serif;font-weight:600;font-size:40px;color:var(--gold-l)}
 .prox .lista b{font-family:"Cormorant",serif;font-weight:600;font-size:40px;line-height:1.1}
 .prox .lista p{margin-top:8px;font-size:20px;line-height:1.45;color:rgba(255,255,255,.72)}
@@ -154,6 +154,7 @@ body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;font-family
 .prox .canais{position:absolute;left:88px;right:88px;bottom:80px;display:grid;grid-template-columns:1fr 1fr;column-gap:48px;row-gap:22px;border-top:1px solid rgba(255,255,255,.25);padding-top:30px}
 .prox .canais small{display:block;font-size:14px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-l);font-weight:600}
 .prox .canais b{display:block;margin-top:8px;font-family:"Cormorant",serif;font-weight:600;font-size:35px;white-space:nowrap}
+.prox .canais .end{grid-column:1/-1}
 .prox .canais .pend{margin-top:8px;font-size:16px}
 </style>
 </head>
@@ -234,7 +235,7 @@ body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;font-family
   <div class="cab"><span class="eyebrow">Como funciona</span><h2>Do primeiro contato<br>à defesa em juízo</h2></div>
   <div class="passos">
     <div class="passo"><span>01</span><div><b>Primeiro contato</b><p>Você relata a situação e envia o que tiver: número do processo, intimações e documentos.</p></div></div>
-    <div class="passo"><span>02</span><div><b>Análise do caso</b><p>Estudo dos autos e das provas para entender a acusação e os riscos reais.</p><span class="pend">[A PREENCHER: a consulta/análise inicial é cobrada?]</span></div></div>
+    <div class="passo"><span>02</span><div><b>Análise do caso</b><p>Consulta inicial rápida e objetiva, com estudo dos autos e das provas para entender a acusação e os riscos reais.</p></div></div>
     <div class="passo"><span>03</span><div><b>Estratégia e proposta</b><p>Explicação clara do caminho de defesa, das etapas e dos honorários, antes de qualquer contratação.</p></div></div>
     <div class="passo"><span>04</span><div><b>Atuação e acompanhamento</b><p>Defesa em cada fase do processo, com atualizações sobre o andamento.</p></div></div>
   </div>
@@ -273,7 +274,7 @@ body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;font-family
     <div class="comp"><b>Sigilo</b><p>Tudo o que for relatado fica protegido pelo sigilo profissional.</p></div>
     <div class="comp"><b>Franqueza</b><p>Riscos e chances explicados com clareza, sem promessa de resultado.</p></div>
     <div class="comp"><b>Comunicação</b><div><p>Atualizações sobre cada movimentação relevante, pelo WhatsApp.</p><span class="pend">[A PREENCHER: prazo médio de resposta e frequência das atualizações]</span></div></div>
-    <div class="comp"><b>Honorários</b><div><p>Proposta individual e por escrito, conforme a complexidade do caso.</p><span class="pend">[A PREENCHER: formas de pagamento aceitas, se quiser exibir]</span></div></div>
+    <div class="comp"><b>Honorários</b><div><p>Proposta individual e por escrito, conforme a complexidade do caso. Pagamento por cartão, Pix, boleto ou em espécie.</p></div></div>
   </div>
 </section>
 
@@ -284,15 +285,16 @@ body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;font-family
   <h2>Próximos passos</h2>
   <div class="lista">
     <div><span>1</span><div><b>Chame no WhatsApp</b><p>Conte brevemente o que aconteceu.</p></div></div>
-    <div><span>2</span><div><b>Envie os documentos</b><span class="pend">[A PREENCHER: lista dos documentos pedidos na contratação]</span></div></div>
+    <div><span>2</span><div><b>Envie as informações</b><p>Nome completo e CPF do assistido, número do processo, unidade prisional em que está preso e motivo da prisão.</p></div></div>
     <div><span>3</span><div><b>Receba a proposta</b><p>Escopo e honorários por escrito, sem compromisso.</p></div></div>
     <div><span>4</span><div><b>Assine contrato e procuração</b><p>A partir daí, a defesa começa a atuar.</p></div></div>
   </div>
   <div class="canais">
     <div><small>WhatsApp</small><b>(85) 98552-9186</b></div>
     <div><small>Instagram</small><b>@pablo.kellermann</b></div>
-    <div><small>Escritório</small><span class="pend">[A PREENCHER: endereço]</span></div>
-    <div><small>Atendimento</small><span class="pend">[A PREENCHER: presencial, online ou ambos]</span></div>
+    <div><small>Atendimento</small><b>Presencial e online</b></div>
+    <div><small>Plantão</small><b>24 horas</b></div>
+    <div class="end"><small>Escritório</small><b>Av. Prof. Gomes de Matos, 90 · Jardim América · Fortaleza/CE</b></div>
   </div>
 </section>
 
